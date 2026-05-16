@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para a Capitã Pretinha 🖤</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff85a1;
+      --pink-light: #ffc2d1;
+      --pink-pale: #fff0f3;
+      --purple: #c77dff;
+      --purple-light: #e9c5ff;
+      --cream: #fff8f0;
+      --brown: #7c4f3a;
+      --green: #b5e48c;
+      --green-dark: #74c069;
+      --yellow: #ffe066;
+      --text: #5a2d42;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--pink-pale);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ====== FLOATING ELEMENTS ====== */
+    .floaty {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear infinite;
+      opacity: 0;
+      font-size: 1.5rem;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-120px) rotate(20deg); opacity: 0; }
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      background: linear-gradient(160deg, #ffd6e7 0%, #ffb3c6 40%, #c77dff44 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, #ffffff44 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 70%, #e0b4ff33 0%, transparent 60%);
+    }
+
+    .hero-emoji {
+      font-size: 5rem;
+      animation: bounce 2s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 4px 8px #ff85a155);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .hero h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 8vw, 3rem);
+      color: var(--white);
+      text-shadow: 0 3px 12px #d4688088, 0 1px 0 #c2527555;
+      margin: 1rem 0 0.5rem;
+      position: relative;
+      z-index: 1;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff88;
+      backdrop-filter: blur(6px);
+      border-radius: 2rem;
+      padding: 0.6rem 1.4rem;
+      position: relative;
+      z-index: 1;
+      max-width: 320px;
+      line-height: 1.5;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 1.5rem;
+      font-size: 1.8rem;
+      animation: pulse 1.5s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      50%       { opacity: 0.4; transform: translateY(6px); }
+    }
+
+    /* ====== SECTION BASE ====== */
+    section {
+      padding: 3rem 1.5rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--pink);
+      text-shadow: 0 2px 8px #ff85a133;
+    }
+
+    /* ====== CARE CARD ====== */
+    .care-section {
+      background: linear-gradient(135deg, #fff0f7, #f3e0ff);
+    }
+
+    .care-card {
+      background: var(--white);
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 8px 30px #ff85a120;
+      border: 2px solid var(--pink-light);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .care-card:nth-child(2) { animation-delay: 0.1s; }
+    .care-card:nth-child(3) { animation-delay: 0.2s; }
+    .care-card:nth-child(4) { animation-delay: 0.3s; }
+
+    .care-icon {
+      font-size: 2.2rem;
+      flex-shrink: 0;
+    }
+
+    .care-text {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .care-text strong {
+      color: var(--pink);
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ====== KITTY CAROUSEL ====== */
+    .kitty-section {
+      background: linear-gradient(160deg, #fff5cc, #ffe0f0);
+      text-align: center;
+    }
+
+    .cat-speech {
+      background: var(--white);
+      border: 2px solid var(--pink-light);
+      border-radius: 1.5rem;
+      padding: 1rem 1.5rem;
+      margin: 0 auto 1.5rem;
+      max-width: 300px;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+      position: relative;
+      box-shadow: 0 4px 16px #ff85a115;
+    }
+
+    .carousel-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .carousel-track-outer {
+      overflow: hidden;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 30px #ff85a130;
+      border: 3px solid var(--pink-light);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, #ff85a1bb);
+      color: white;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 1rem 0.8rem 0.6rem;
+      text-shadow: 0 1px 4px #0004;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #ffffffdd;
+      border: none;
+      border-radius: 50%;
+      width: 38px; height: 38px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 2px 10px #ff85a133;
+      z-index: 2;
+      transition: transform 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .carousel-btn:active { transform: translateY(-50%) scale(0.88); }
+    .carousel-btn.prev { left: -16px; }
+    .carousel-btn.next { right: -16px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+    }
+
+    .carousel-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--pink-light);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .carousel-dot.active {
+      background: var(--pink);
+      transform: scale(1.3);
+    }
+
+    /* ====== PIBBLE ====== */
+    .pibble-section {
+      background: linear-gradient(135deg, #e8f5e9, #fffde7);
+      text-align: center;
+    }
+
+    .pibble-video-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto 1rem;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 8px 30px #74c06930;
+      border: 3px solid var(--green-dark);
+      aspect-ratio: 9 / 16;
+    }
+
+    .pibble-video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .pibble-msg {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem auto;
+      max-width: 320px;
+      font-weight: 700;
+      line-height: 1.6;
+      border: 2px dashed var(--green-dark);
+      box-shadow: 0 4px 16px #74c06920;
+    }
+
+    /* ====== CAPIVARA ====== */
+    .capy-section {
+      background: linear-gradient(160deg, #fff3e0, #ffe0f5);
+      text-align: center;
+    }
+
+    .capy-emoji {
+      font-size: 5rem;
+      display: block;
+      animation: capy-walk 4s ease-in-out infinite;
+    }
+
+    @keyframes capy-walk {
+      0%   { transform: translateX(-20px); }
+      50%  { transform: translateX(20px); }
+      100% { transform: translateX(-20px); }
+    }
+
+    .capy-msg {
+      background: linear-gradient(135deg, #ffe5b4, #ffcce5);
+      border-radius: 2rem;
+      padding: 1.4rem 1.5rem;
+      margin: 1rem auto;
+      max-width: 340px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.7;
+      box-shadow: 0 6px 20px #ff85a120;
+    }
+
+    /* ====== FLOWERS ====== */
+    .flowers-section {
+      background: linear-gradient(135deg, #f3e0ff, #ffe0f0, #e0f7fa);
+      text-align: center;
+    }
+
+    .flower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .flower-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 1.2rem 0.8rem;
+      box-shadow: 0 4px 16px #c77dff20;
+      border: 2px solid var(--purple-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s;
+    }
+
+    .flower-card:active {
+      transform: scale(0.96);
+    }
+
+    .flower-card span:first-child {
+      font-size: 3rem;
+      animation: spin-slow 6s linear infinite;
+    }
+    .flower-card:nth-child(2) span:first-child { animation-direction: reverse; }
+
+    @keyframes spin-slow {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .flower-card p {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--purple);
+    }
+
+    /* ====== LOVE NOTE ====== */
+    .love-section {
+      background: linear-gradient(160deg, #ffd6e7, #e8c5ff, #ffd6e7);
+      text-align: center;
+    }
+
+    .love-envelope {
+      font-size: 5rem;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.3s;
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      30%       { transform: scale(1.15); }
+      60%       { transform: scale(1.05); }
+    }
+
+    .love-card {
+      background: var(--white);
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      margin: 1.2rem auto;
+      max-width: 340px;
+      box-shadow: 0 8px 30px #ff85a130;
+      border: 2px solid var(--pink-light);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.8;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .love-card .heart-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .heart-anim {
+      font-size: 1.4rem;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    .signed {
+      margin-top: 1rem;
+      text-align: right;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.1rem;
+      color: var(--pink);
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: linear-gradient(135deg, #ffb3c6, #c77dff88);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    footer .big-heart {
+      font-size: 4rem;
+      display: block;
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    footer p {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.3rem;
+      color: var(--white);
+      text-shadow: 0 2px 8px #d46880aa;
+      margin-top: 0.8rem;
+    }
+
+    /* ====== RESPONSIVE TWEAKS ====== */
+    @media (min-width: 480px) {
+      section {
+        padding: 4rem 2rem;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background emojis -->
+  <div id="floaties"></div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <span class="hero-emoji">🖤</span>
+    <h1>Oi, Capitã Pretinha!</h1>
+    <p>Sei que você tá passando por um momento difícil… daí eu fiz isso aqui com muito amor pra te deixar um pouquinho melhor. 🌸</p>
+    <span class="scroll-hint">⬇️</span>
+  </section>
+
+  <!-- ===== CUIDADOS ===== -->
+  <div class="care-section" style="padding: 3rem 1.5rem;">
+    <div style="max-width: 480px; margin: 0 auto;">
+      <h2 class="section-title">Cuide-se, minha princesa 👑</h2>
+
+      <div class="care-card">
+        <span class="care-icon">🛁</span>
+        <div class="care-text">
+          <strong>Josefina</strong>
+          Coloca a josefina na barriga. O calorzinho vai te ajudar muito! 🌡️
+        </div>
+      </div>
+
+      <div class="care-card">
+        <span class="care-icon">🍵</span>
+        <div class="care-text">
+          <strong>Cházinho amigo</strong>
+          Um chá de gengibre ou camomila pode aliviar as cólicas. Vai com calma! ☕
+        </div>
+      </div>
+
+      <div class="care-card">
+        <span class="care-icon">🛌</span>
+        <div class="care-text">
+          <strong>Descanse bastante</strong>
+          Fica deitadinha de lado com os joelhos dobrados — isso alivia a pressão. Você merece descansar! 💤
+        </div>
+      </div>
+
+      <div class="care-card">
+        <span class="care-icon">💧</span>
+        <div class="care-text">
+          <strong>Beba água</strong>
+          Fica bem hidratada, tá? Bastante aguinha, por favor! 🥤
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== KITTIES ===== -->
+  <div class="kitty-section" style="padding: 3rem 1.5rem;">
+    <div style="max-width: 480px; margin: 0 auto; text-align: center;">
+      <h2 class="section-title">🐱 Os gatinhos mandam abraços!</h2>
+
+      <div class="cat-speech">
+        Miau! Senta aqui com a gente, esquenta e não se preocupa com nada, tá? Purrr… 🐾
+      </div>
+
+      <!-- Carrossel de GIFs -->
+      <div class="carousel-wrap">
+        <div class="carousel-track-outer">
+          <div class="carousel-track" id="catTrack">
+
+            <div class="carousel-slide">
+              <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZXFzZGEwOTV4bXd6YTQzZzNldWpsbzJ3eWczbHkyeW5yOHowMHowNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/aL5tN3qxgxFL84J4v3/giphy.gif" alt="gatinho fofo">
+              <div class="slide-caption">Purrr… tô aqui contigo 🐾</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnppcWxhcWU1Nml2czE5YWczaGdsYzE2eXZtd3RjeDZkbjRramR4biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/129NVCr1UfsGTS/giphy.gif" alt="gatinho dormindo">
+              <div class="slide-caption">Descansa igual a mim! 😴</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDI1cXU4ZzNodHZmYXp1dDZ0ZGt0ZWlqNjV4ZGdnOXBnZmN4MjRvOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9ZZ6iam25QZJS/giphy.gif" alt="gatinho amassando">
+              <div class="slide-caption">Fazendo massagem pra você 🐱</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExajd3bmM0NjhsbjN2czdwY2o3bnZuZHY4bGV1Nmp3M3NkM2VybmpkdyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/yWku98eNsMSZOEEWnC/giphy.gif" alt="gatinho fofo olhando">
+              <div class="slide-caption">Olha só que amor 🥺💕</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzlhM3Y3M3BibTFoNDJqczNib3RnaWUweGNoaXpyc3FiZ204djYwZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/VSiXQAqQbKEsoOiwC9/giphy.gif" alt="gatinho lambendo">
+              <div class="slide-caption">Lambidinha de carinho! 😺</div>
+            </div>
+
+          </div>
+        </div>
+
+        <button class="carousel-btn prev" id="catPrev" aria-label="anterior">‹</button>
+        <button class="carousel-btn next" id="catNext" aria-label="próximo">›</button>
+      </div>
+
+      <div class="carousel-dots" id="catDots"></div>
+    </div>
+  </div>
+
+  <!-- ===== PIBBLE ===== -->
+  <div class="pibble-section" style="padding: 3rem 1.5rem;">
+    <div style="max-width: 480px; margin: 0 auto; text-align: center;">
+      <h2 class="section-title">🐶 O Pibble chegou!</h2>
+
+      <div class="pibble-video-wrap">
+        <video
+          src="pibble.mp4"
+          controls
+          playsinline
+          preload="metadata"
+          style="width:100%;height:100%;object-fit:cover;display:block;border-radius:1.2rem;">
+        </video>
+      </div>
+
+      <div class="pibble-msg">
+        Seu pibble favorito olha pra você com aqueles olhinhos enormes e quer só uma coisa: que você fique boa logo! Ele promete lambidas grátis! 🐾💚
+      </div>
+      <p style="font-size: 1.5rem; display: block;">🐶💛🐶💛🐶</p>
+    </div>
+  </div>
+
+  <!-- ===== CAPIVARA ===== -->
+  <div class="capy-section" style="padding: 3rem 1.5rem;">
+    <div style="max-width: 480px; margin: 0 auto; text-align: center;">
+      <h2 class="section-title">🦫 Hora do abraço no capivárias</h2>
+      <span class="capy-emoji">🦫</span>
+      <div class="capy-msg">
+        Imagina você se jogando em cima do capiváriaa gordinho e morno agora… ele não reclama, só fica deitado do lado te olhando com aquela cara de <em>"fica quieta que vai passar"</em>. 🥰 Capivárias te ama!
+      </div>
+      <p style="font-size: 0.9rem; font-weight: 700; color: #b5611b; margin-top: 0.5rem;">
+        Cientistas comprovaram: abraçar o capivárias alivia 100% das cólicas* 🔬<br>
+        
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== FLOWERS ===== -->
+  <div class="flowers-section" style="padding: 3rem 1.5rem;">
+    <div style="max-width: 480px; margin: 0 auto; text-align: center;">
+      <h2 class="section-title">🌸 Jardim só pra você</h2>
+      <p style="font-weight: 700; margin-bottom: 0.5rem;">Essas flores são todas suas, capitã! 🌺</p>
+
+      <div class="flower-grid">
+        <div class="flower-card">
+          <span>🌷</span>
+          <p>Tulipa</p>
+        </div>
+        <div class="flower-card">
+          <span>🌹</span>
+          <p>Rosa</p>
+        </div>
+        <div class="flower-card">
+          <span>💐</span>
+          <p>Lírio</p>
+        </div>
+        <div class="flower-card">
+          <span>🌸</span>
+          <p>Cerejeira</p>
+        </div>
+        <div class="flower-card">
+          <span>🌺</span>
+          <p>Hibisco</p>
+        </div>
+        <div class="flower-card">
+          <span>🌼</span>
+          <p>Margarida</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOVE NOTE ===== -->
+  <div class="love-section" style="padding: 3rem 1.5rem;">
+    <div style="max-width: 480px; margin: 0 auto; text-align: center;">
+      <h2 class="section-title">💌 Uma cartinha pra você</h2>
+      <span class="love-envelope">💌</span>
+      <div class="love-card">
+        <div class="heart-line">
+          <span class="heart-anim">🖤</span>
+          <span>Capitã Pretinha,</span>
+        </div>
+        Eu sei que cólica é uma das coisas mais chatas do mundo, e dói de verdade. Mas quero que você saiba que você é a pessoa mais forte que eu conheço. 💪
+        <br><br>
+        Enquanto você descansa, imagina que eu tô do seu lado, te abraçando forte e passando a mão no seu cabelo. Não precisa ser corajosa agora — pode descansar à vontade. 🌙
+        <br><br>
+        Você é minha capitã pretinha do universo inteiro. Cada parte de você, inclusive nos dias difíceis como esse. 🌸
+        <div class="signed">Com todo meu amor 🖤</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <span class="big-heart">🖤</span>
+    <p>Melhore logo, Capitã Pretinha!</p>
+    <p style="font-family: 'Nunito', sans-serif; font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.85;">
+      🐱🐶🦫🌷🌹💐🖤
+    </p>
+  </footer>
+
+  <script>
+    // ===== CAT CAROUSEL =====
+    (function() {
+      const track = document.getElementById('catTrack');
+      const slides = track.querySelectorAll('.carousel-slide');
+      const dotsContainer = document.getElementById('catDots');
+      let current = 0;
+      const total = slides.length;
+
+      // Build dots
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'slide ' + (i+1));
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+      });
+
+      function goTo(n) {
+        current = (n + total) % total;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dotsContainer.querySelectorAll('.carousel-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === current);
+        });
+      }
+
+      document.getElementById('catPrev').addEventListener('click', () => goTo(current - 1));
+      document.getElementById('catNext').addEventListener('click', () => goTo(current + 1));
+
+      // Auto-advance every 3.5s
+      setInterval(() => goTo(current + 1), 3500);
+
+      // Touch swipe support
+      let startX = 0;
+      track.parentElement.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+      track.parentElement.addEventListener('touchend', e => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) goTo(current + (diff > 0 ? 1 : -1));
+      }, {passive:true});
+    })();
+
+    // Floating background emojis
+    const emojis = ['🌸', '💕', '🌷', '🌹', '🐾', '✨', '💜', '🖤', '🌺', '🌼', '💐', '⭐'];
+    const container = document.getElementById('floaties');
+
+    function createFloaty() {
+      const el = document.createElement('div');
+      el.classList.add('floaty');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (8 + Math.random() * 10) + 's';
+      el.style.animationDelay = (Math.random() * 4) + 's';
+      el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 22000);
+    }
+
+    setInterval(createFloaty, 1200);
+    // Initial burst
+    for (let i = 0; i < 5; i++) setTimeout(createFloaty, i * 300);
+  </script>
+</body>
+</html>
